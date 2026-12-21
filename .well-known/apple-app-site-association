@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "TEAM_ID.tech.algorithmia.kora",
+        "paths": ["/*/kora", "/*/kora/*"]
+      },
+      {
+        "appID": "TEAM_ID.tech.algorithmia.ascala",
+        "paths": ["/*/ascala", "/*/ascala/*"]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "TEAM_ID.tech.algorithmia.kora",
+      "TEAM_ID.tech.algorithmia.ascala"
+    ]
+  }
+}

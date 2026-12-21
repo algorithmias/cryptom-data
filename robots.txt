@@ -1,0 +1,11 @@
+# *
+User-agent: *
+Allow: /br
+Allow: /au
+Disallow: /*/admin
+
+# Host
+Host: https://algorithmia.tech
+
+# Sitemaps
+Sitemap: https://algorithmia.tech/sitemap.xml

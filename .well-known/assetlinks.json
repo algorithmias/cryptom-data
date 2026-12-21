@@ -1,0 +1,18 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "tech.algorithmia.kora",
+      "sha256_cert_fingerprints": ["REPLACE_WITH_KORA_SHA256_FINGERPRINT"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "tech.algorithmia.ascala",
+      "sha256_cert_fingerprints": ["REPLACE_WITH_ASCALA_SHA256_FINGERPRINT"]
+    }
+  }
+]
