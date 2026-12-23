@@ -23,10 +23,29 @@
     var token = frag.get('access_token');
     if (!token) return;
 
+    // Only a sign-in this browser started may store a token. Without this
+    // check, a link carrying someone else's token in its fragment would
+    // silently sign the visitor into that account (session fixation). The
+    // marker is set by startLogin just before leaving for the hosted login.
+    var started = parseInt(window.localStorage.getItem(${JSON.stringify(d.c)}) || '0', 10);
+    window.localStorage.removeItem(${JSON.stringify(d.c)});
+    if (!started || Date.now() - started > ${d.d}) return;
+
     window.localStorage.setItem(${JSON.stringify(d.g)}, token);
 
+    // A same-site path only. Browsers read a backslash as a slash, so a path
+    // starting slash-backslash would leave the site; control characters are
+    // refused for the same reason.
     var dest = frag.get('redirect');
-    if (!dest || dest.charAt(0) !== '/' || dest.slice(0, 2) === '//') dest = '/';
+    function safePath(p) {
+      if (!p || p.charAt(0) !== '/' || p.charAt(1) === '/') return false;
+      for (var i = 0; i < p.length; i++) {
+        var c = p.charCodeAt(i);
+        if (c === 92 || c < 32 || c === 127) return false; // backslash, controls
+      }
+      return true;
+    }
+    if (!safePath(dest)) dest = '/';
 
     clearTimeout(timer);
     // replace, not assign: the callback must not be a back-button destination,
